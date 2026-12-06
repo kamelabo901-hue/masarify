@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدير مصاريفي AI — تحميل التطبيق الرسمي | أفق ستوديو</title>
+  <meta name="description" content="مدير مصاريفي AI من أفق ستوديو: إدارة المصاريف والمحافظ بالذكاء الاصطناعي وتقارير PDF مخصصة — يعمل بدون إنترنت وبدون إعلانات." />
+  <style>
+    :root {
+      --bg: #0b111c;
+      --surface: #131c2c;
+      --surface-2: #1a263b;
+      --border: #25344d;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --gold: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 28, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .topbar-brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .topbar-tag {
+      font-size: 12px;
+      color: var(--emerald);
+      background: rgba(16,185,129,0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(16,185,129,0.35);
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 24px 16px 60px; }
+
+    /* Play Store Header */
+    .store-header {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .app-icon {
+      width: 104px;
+      height: 104px;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .app-meta { flex: 1; min-width: 220px; }
+    .app-meta h1 { margin: 0 0 4px; font-size: 28px; color: #fff; }
+    .dev-name {
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badges-line {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Stats Strip (like Play Store) */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 22px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+    .stat-item { border-left: 1px solid var(--border); padding: 0 6px; }
+    .stat-item:last-child { border-left: none; }
+    .stat-val { font-size: 16px; font-weight: 800; color: #fff; }
+    .stat-lbl { font-size: 12px; color: var(--muted); }
+
+    /* Primary Install CTA */
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .btn-install {
+      flex: 2;
+      min-width: 240px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 24px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(16,185,129,0.35);
+      transition: transform 0.15s ease;
+    }
+    .btn-install:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      flex: 1;
+      min-width: 170px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: var(--emerald); color: #34d399; }
+
+    /* Screenshots Carousel */
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 26px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .shots-scroller {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 6px 2px 16px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .shots-scroller::-webkit-scrollbar { height: 7px; }
+    .shots-scroller::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+    .shot-card {
+      flex: 0 0 auto;
+      width: 215px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      scroll-snap-align: start;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .shot-card:hover { transform: translateY(-4px); border-color: var(--emerald); }
+    .shot-card img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .shot-cap {
+      padding: 8px 10px;
+      font-size: 12px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+
+    /* Info Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .feat-list { padding-right: 18px; margin: 10px 0 0; }
+    .feat-list li { margin-bottom: 8px; color: #dbe5f1; }
+
+    .pro-banner {
+      background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(16,185,129,0.10));
+      border: 1px solid rgba(245,158,11,0.45);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-top: 16px;
+    }
+    .pro-banner h3 { margin: 0 0 6px; color: var(--gold); font-size: 17px; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 92vh; max-width: 92vw; border-radius: 16px; border: 1px solid var(--border); }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer a { color: #34d399; text-decoration: none; margin: 0 10px; }
+    @media (max-width: 600px) {
+      .stats-strip { grid-template-columns: repeat(2, 1fr); row-gap: 14px; }
+      .stat-item { border-left: none; }
+      .app-meta h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img src="assets/icon.png" alt="مدير مصاريفي AI" />
+      <span>متجر أفق ستوديو</span>
+    </div>
+    <span class="topbar-tag">نسخة رسمية موقّعة ✓</span>
+  </header>
+
+  <main class="container">
+    <section class="store-header">
+      <img class="app-icon" src="assets/icon.png" alt="مدير مصاريفي AI" />
+      <div class="app-meta">
+        <h1>مدير مصاريفي AI</h1>
+        <div class="dev-name">أفق ستوديو • Ofoq Studio ✓</div>
+        <div class="badges-line">إدارة المصاريف بالذكاء الاصطناعي • أوفلاين بالكامل • بدون إعلانات</div>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="stat-item">
+        <div class="stat-val">4.9 ★</div>
+        <div class="stat-lbl">تقييم المستخدمين</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">14.8 MB</div>
+        <div class="stat-lbl">حجم خفيف</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">v1.3.2</div>
+        <div class="stat-lbl">أحدث إصدار</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">60 يوم</div>
+        <div class="stat-lbl">تجربة Pro مجانية</div>
+      </div>
+    </section>
+
+    <section class="cta-row">
+      <a class="btn-install" href="https://github.com/kamelabo901-hue/masarify/releases/latest/download/app-arm64-v8a-release.apk">
+        ⬇ تثبيت / تحميل التطبيق (Android APK)
+      </a>
+      <a class="btn-secondary" href="https://wa.me/201033667940?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%AF%D9%8A%D8%B1%20%D9%85%D8%B5%D8%A7%D8%B1%D9%8A%D9%81%D9%8A%20AI" target="_blank">
+        💬 تواصل عبر واتساب
+      </a>
+    </section>
+
+    <div class="section-title">
+      <span>لقطات من داخل التطبيق</span>
+      <span style="font-size:12px;color:var(--muted);font-weight:400;">اضغط على أي صورة للتكبير</span>
+    </div>
+    <section class="shots-scroller">
+      <div class="shot-card" onclick="openLightbox('assets/shot1.jpg')">
+        <img src="assets/shot1.jpg" alt="الشاشة الرئيسية" />
+        <div class="shot-cap">اللوحة الرئيسية وصافي الثروة</div>
+      </div>
+      <div class="shot-card" onclick="openLightbox('assets/shot2.jpg')">
+        <img src="assets/shot2.jpg" alt="المستشار المالي الذكي" />
+        <div class="shot-cap">المستشار المالي الذكي (Gemini)</div>
+      </div>
+      <div class="shot-card" onclick="openLightbox('assets/shot3.jpg')">
+        <img src="assets/shot3.jpg" alt="تقارير PDF المخصصة" />
+        <div class="shot-cap">تقارير PDF لأي فترة وتصنيف</div>
+      </div>
+      <div class="shot-card" onclick="openLightbox('assets/shot4.jpg')">
+        <img src="assets/shot4.jpg" alt="نموذج تقرير PDF" />
+        <div class="shot-cap">تقرير PDF عربي جاهز للطباعة</div>
+      </div>
+      <div class="shot-card" onclick="openLightbox('assets/shot5.jpg')">
+        <img src="assets/shot5.jpg" alt="الإحصائيات" />
+        <div class="shot-cap">إحصائيات ورسوم بيانية</div>
+      </div>
+      <div class="shot-card" onclick="openLightbox('assets/shot6.jpg')">
+        <img src="assets/shot6.jpg" alt="التعلم الآلي" />
+        <div class="shot-cap">التعلّم الآلي والقواعد الذكية</div>
+      </div>
+      <div class="shot-card" onclick="openLightbox('assets/shot7.jpg')">
+        <img src="assets/shot7.jpg" alt="وضعية راحة العين" />
+        <div class="shot-cap">وضعية راحة العين للقراءة ليلاً</div>
+      </div>
+    </section>
+
+    <div class="section-title"><span>عن هذا التطبيق</span></div>
+    <section class="card">
+      <p style="margin-top:0;">
+        تطبيق <strong>مدير مصاريفي AI</strong> من <strong>أفق ستوديو</strong> هو رفيقك الذكي لإدارة أموالك اليومية والمحافظ والديون والأهداف بخصوصية كاملة على هاتفك بدون إنترنت وبدون إعلانات مزعجة.
+      </p>
+      <ul class="feat-list">
+        <li><strong>المستشار المالي الذكي (Gemini AI):</strong> اسأله بالعربية عن أي فترة أو تصنيف ليحلل إنفاقك ويجهز لك تقرير PDF بضغطة زر.</li>
+        <li><strong>تقارير PDF احترافية (A4):</strong> تقارير مفصّلة لأي فترة زمنية وأي تصنيف رئيسي أو فرعي مع جداول المعاملات.</li>
+        <li><strong>التعلّم الآلي والقواعد الذكية:</strong> يتعرف تلقائياً على مشترياتك المتكررة ويصنّفها ويختار المحفظة المناسبة.</li>
+        <li><strong>إدارة شاملة لكل أموالك:</strong> الكاش، البنوك، فودافون كاش، الفواتير المتكررة، الديون، الجمعيات، وأهداف الادخار.</li>
+        <li><strong>أمان وراحة كاملة:</strong> وضعية راحة العين، إخفاء الأرقام بضغطة واحدة، وقفل بالبصمة والرمز السري.</li>
+      </ul>
+      <div class="chips">
+        <span class="chip">التمويل الشخصي</span>
+        <span class="chip">ذكاء اصطناعي</span>
+        <span class="chip">بدون إنترنت</span>
+        <span class="chip">بدون إعلانات</span>
+        <span class="chip">تقارير PDF</span>
+      </div>
+    </section>
+
+    <section class="pro-banner">
+      <h3>🎁 تجربة مجانية شاملة لمدة 60 يوماً</h3>
+      <p style="margin:0;font-size:14px;color:#e2e8f0;">
+        استمتع بجميع مميزات الذكاء الاصطناعي وتقارير PDF المخصصة والتعلّم الآلي مجاناً لمدة شهرين كاملين! وبعدها يمكنك الاستمرار في نسخة <strong>Pro</strong> باشتراك رمزي <strong>30 ج.م فقط شهرياً</strong> عبر إنستاباي أو فودافون كاش.
+      </p>
+    </section>
+
+    <div class="section-title"><span>أمان البيانات والخصوصية</span></div>
+    <section class="card">
+      <p style="margin:0;color:var(--muted);font-size:14px;">
+        🛡 جميع معاملاتك وأرصدتك محفوظة محلياً على جهازك فقط في قاعدة بيانات SQLite مشفّرة، ولا يتم رفع أي بيانات لخوادم خارجية.
+      </p>
+    </section>
+
+    <footer>
+      <div>© 2026 أفق ستوديو (Ofoq Studio) — جميع الحقوق محفوظة</div>
+      <div style="margin-top:8px;">
+        <a href="privacy-policy.html">سياسة الخصوصية</a> •
+        <a href="https://wa.me/201033667940" target="_blank">واتساب (+201033667940)</a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "latest_version": "1.3.2",
+  "latest_build": 7,
+  "min_required_build": 7,
+  "download_url": "https://github.com/kamelabo901-hue/masarify/releases/latest/download/app-arm64-v8a-release.apk",
+  "changelog_ar": "إصدار مدير مصاريفي AI: تقارير PDF مخصصة، المستشار المالي الذكي، وضعية راحة العين، ومعالج الإعداد لأول مرة.",
+  "changelog_en": "Masarify AI release: custom PDF reports, Gemini AI advisor, Eye Comfort mode, and first-time setup wizard."
+}
